@@ -1,0 +1,2 @@
+# Only for Cloudflare. On Vercel, src/app/play/page.tsx sends this redirect.
+/play /play/1 307

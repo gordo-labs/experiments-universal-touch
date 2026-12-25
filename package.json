@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cf:build": "CLOUDFLARE_BUILD=1 next build",
+    "cf:deploy": "npm run cf:build && npx wrangler@4 deploy"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.35",
