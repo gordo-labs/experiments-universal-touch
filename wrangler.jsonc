@@ -1,11 +1,14 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  // Static files only: requests to assets do not run any Worker code.
   "name": "stars",
+  "main": "cloudflare-worker.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    // Pages go through the Worker; Next's hashed files skip it and stay free.
+    "run_worker_first": ["/*", "!/_next/static/*"],
     "not_found_handling": "404-page"
   }
 }
